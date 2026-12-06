@@ -309,4 +309,19 @@
   function toast(t) { const el2 = $('.toast'); el2.textContent = t; el2.classList.add('vu'); clearTimeout(minuteur); minuteur = setTimeout(() => el2.classList.remove('vu'), 2200); }
 
   rendrePanier();
+
+  // ---------- Défilement des photos du haut de page ----------
+  const vues = $$('.defile img'), legende = $('.hero-photo figcaption');
+  let iv = 0;
+  if (vues.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      if (document.hidden) return;
+      vues[iv].classList.remove('vue');
+      iv = (iv + 1) % vues.length;
+      vues[iv].classList.add('vue');
+      legende.classList.add('change');
+      setTimeout(() => { legende.textContent = vues[iv].dataset.legende; legende.classList.remove('change'); }, 350);
+    }, 2000);
+    setTimeout(() => vues.forEach((v) => { v.loading = 'eager'; }), 1200);
+  }
 })();
